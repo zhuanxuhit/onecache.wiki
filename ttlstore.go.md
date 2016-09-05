@@ -12,7 +12,8 @@ ttlWatcher函数
       //    c.L.Unlock()
       d.c.L.Lock() // 上锁
       for !d.change(key, exp) { // 等待ttl的key改变
-        
+        // 等待quit，对于chan，如果close掉了，从chan读取会返回默认值
+        // 通过quit chan，将所有的goroutine都退出
       }
       // 如果上一个定时删除的操作还没有结束，则取消 reap 操作
       // Update the next key to ttl.
